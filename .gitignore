@@ -2,3 +2,8 @@ _project/
 .claude/
 .DS_Store
 *.log
+_deploy/
+*.zip
+.impeccable/
+PRODUCT.md
+DESIGN.md
