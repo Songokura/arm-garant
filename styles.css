@@ -341,7 +341,7 @@ html.fx .vc figcaption{opacity:0}
   html.fx .vc figcaption{opacity:1}
 }
 
-@media (min-width:600px) and (max-width:899px){.mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:600px) and (max-width:899px){.mosaic{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:900px){
   .live{gap:34px;padding-bottom:120px}
   .reel{gap:16px;padding:6px max(28px,calc(50vw - 660px));scroll-padding:0 max(28px,calc(50vw - 660px))}
