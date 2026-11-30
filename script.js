@@ -199,6 +199,17 @@
   scroller(document.getElementById("rail"), document.getElementById("railPrev"), document.getElementById("railNext"), ".card");
   scroller(document.getElementById("reel"), document.querySelector(".reel-prev"), document.querySelector(".reel-next"), ".vc");
 
+  /* окно на склад в кольце: кадры сменяются, пока плита на экране */
+  [].slice.call(document.querySelectorAll(".prod .win")).forEach(function(w){
+    var im = [].slice.call(w.querySelectorAll("img")), i = 0, t = null;
+    if (im.length < 2 || RED) return;
+    function go(){ im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }
+    function run(on){ if (on && !t) t = setInterval(go, 3000); else if (!on && t){ clearInterval(t); t = null; } }
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ run(es[0].isIntersecting); }, {threshold:0.4}).observe(w);
+    } else run(true);
+  });
+
   /* видео со склада: грузим и играем только в зоне видимости */
   var vids = [].slice.call(document.querySelectorAll(".vbox video"));
   function setPoster(v){ if (v.dataset.poster && !v.getAttribute("poster")) v.setAttribute("poster", v.dataset.poster); }
