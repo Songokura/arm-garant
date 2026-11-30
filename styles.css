@@ -283,9 +283,9 @@ main{position:relative}
 .nav-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-btn:disabled{opacity:.28;cursor:default}
 .nav-btn[hidden]{display:none}
-.reel-prev,.reel-next{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:3}
+.reel-prev,.reel-next{position:absolute;top:calc(50% - 46px);z-index:3}
 .reel-prev{left:10px}.reel-next{right:10px}
-.reel-prev:active:not(:disabled),.reel-next:active:not(:disabled){transform:translateY(-50%) scale(.92)}
+.reel-prev:active:not(:disabled),.reel-next:active:not(:disabled){transform:scale(.92)}
 .mos-head{position:relative;z-index:2;margin-top:10px}
 .mosaic{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:1380px;padding:0 14px}
 .mosaic img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0B1128}
