@@ -199,6 +199,29 @@
   scroller(document.getElementById("rail"), document.getElementById("railPrev"), document.getElementById("railNext"), ".card");
   scroller(document.getElementById("reel"), document.querySelector(".reel-prev"), document.querySelector(".reel-next"), ".vc");
 
+  /* мозаика: нижний ряд всегда полный - лишние кадры с конца прячем под текущее число колонок */
+  (function(){
+    var m = document.querySelector(".mosaic"); if (!m) return;
+    var im = [].slice.call(m.querySelectorAll("img"));
+    function fit(){
+      im.forEach(function(i){ i.style.display = ""; });
+      for (var k = 0; k < 6; k++){
+        var vis = im.filter(function(i){ return i.style.display !== "none"; });
+        var cols = getComputedStyle(m).gridTemplateColumns.split(" ").length;
+        if (vis.length <= cols) break;
+        var bot = Math.max.apply(null, vis.map(function(i){ return i.offsetTop + i.offsetHeight; }));
+        var lastTop = Math.max.apply(null, vis.map(function(i){ return i.offsetTop; }));
+        /* все кадры, что занимают нижнюю полосу, включая большой 2x2 из ряда выше */
+        var used = vis.filter(function(i){ return i.offsetTop <= lastTop + 2 && i.offsetTop + i.offsetHeight >= bot - 2; })
+          .reduce(function(n, i){ return n + Math.round(i.offsetWidth / (vis[0].offsetWidth > i.offsetWidth ? i.offsetWidth : Math.min.apply(null, vis.map(function(x){ return x.offsetWidth; }))) ); }, 0);
+        if (used >= cols) break;
+        vis.forEach(function(i){ if (i.offsetTop >= lastTop - 2) i.style.display = "none"; });
+      }
+    }
+    var w = innerWidth; fit();
+    window.addEventListener("resize", function(){ if (innerWidth !== w){ w = innerWidth; fit(); } });
+  })();
+
   /* окно на склад в кольце: кадры сменяются, пока плита на экране */
   [].slice.call(document.querySelectorAll(".prod .win")).forEach(function(w){
     var im = [].slice.call(w.querySelectorAll("img")), i = 0, t = null;
